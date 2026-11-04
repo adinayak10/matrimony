@@ -4,8 +4,12 @@ const jwt = require('jsonwebtoken');
 const { JWT_SECRET, FIREBASE_WEB_API_KEY } = require('../config/env');
 
 
+// The app sends a numeric device_type ("0" Android / "1" iOS). The website's
+// server-side proxy sends device_type 'web-proxy', so it must not count.
 function isMobile(req) {
-  return req.body.device_type || req.headers['user-agent']?.includes('okhttp');
+  if (cleanDeviceType(req.body && req.body.device_type) !== undefined) return true;
+  const ua = req.headers['user-agent'] || '';
+  return ua.includes('okhttp') || ua.includes('dart:io');
 }
 
 // A2.3: payload {_id, email, tv}, explicit HS256, 7 days
@@ -454,3 +458,5 @@ exports.confirmPasswordReset = async (req, res) => {
     });
   }
 };
+
+exports.isMobile = isMobile;

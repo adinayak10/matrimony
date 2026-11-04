@@ -35,6 +35,16 @@ function defineSuite() {
     assert.ok([400, 401].includes(res.status), `got ${res.status}`);
   });
 
+  test('isMobile: website proxy counts as web, the app as mobile', () => {
+    const { isMobile } = require('../controllers/AuthController');
+    const req = (body, ua = 'node') => ({ body, headers: { 'user-agent': ua } });
+    assert.equal(isMobile(req({ device_type: 'web-proxy' })), false);
+    assert.equal(isMobile(req({})), false);
+    assert.equal(isMobile(req({ device_type: '0' })), true);
+    assert.equal(isMobile(req({ device_type: 1 })), true);
+    assert.equal(isMobile(req({}, 'Dart/3.5 (dart:io)')), true);
+  });
+
   test('legacy OTP routes are gone (404/410)', async () => {
     for (const p of ['/api/auth/verify-otp', '/api/auth/request-otp', '/api/auth/firebase-login', '/api/auth/loginWithEmail']) {
       const res = await harness.request().post(p).send({ phone: '9999999999' });

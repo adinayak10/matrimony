@@ -7,7 +7,7 @@
 //   POST /auth/logout
 //
 // Each proxied body carries device_type: 'web-proxy' so AuthController.js
-// isMobile() returns the JSON form (token in the body, no API-set cookie).
+// records last_login_platform 'web' (the app sends a numeric device_type).
 // On success the web sets `bm_session` (httpOnly, secure, sameSite=lax, path=/,
 // 7 d, host-only — no domain attribute) and, for a registration, `bm_welcome`
 // (10 min) which /thank-you consumes. The response is
