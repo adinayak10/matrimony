@@ -558,7 +558,7 @@ router.get('/blogs/:category', optionalUser, async (req, res, next) => {
         keywords: ['banjara matrimony blog', 'marriage tips', 'wedding articles', 'banjara culture', rawCategory],
         pageCategory: 'blog',
         canonical: page > 1 ? base + '?page=' + page : base,
-        robots: search ? 'noindex, follow' : undefined,
+        robots: search || Number(pagination.totalBlogs) < blogCategories.MIN_INDEXABLE_POSTS ? 'noindex, follow' : undefined,
         prev: page > 1 ? (page === 2 ? base : base + '?page=' + (page - 1)) : undefined,
         next: page < pagination.totalPages ? base + '?page=' + (page + 1) : undefined,
       }

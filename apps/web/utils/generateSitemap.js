@@ -42,7 +42,6 @@ const pages = [
   { loc: 'banjara-community-history', sourceFile: 'views/pages/banjara-community-history.ejs', priority: '0.8', changefreq: 'monthly' },
   { loc: 'child-safety-policy', sourceFile: 'views/pages/child-safety-policy.ejs', priority: '0.3', changefreq: 'yearly' },
   { loc: 'faq', sourceFile: 'views/pages/faq.ejs', priority: '0.6', changefreq: 'monthly' },
-  { loc: 'success-stories', sourceFile: 'views/pages/success-stories.ejs', priority: '0.6', changefreq: 'weekly' },
   { loc: 'biodata-maker', sourceFile: 'views/pages/biodata-landing.ejs', priority: '0.8', changefreq: 'weekly' },
   { loc: 'biodata-maker/templates', sourceFile: 'views/pages/biodata-templates.ejs', priority: '0.7', changefreq: 'weekly' },
 ];
@@ -91,16 +90,41 @@ async function fetchBiodataPages() {
 }
 
 // GET /api/blogs/categories -> { data: [{ category: 'Tips', count: 3 }, ...] }
+// Categories with enough posts, dated by their newest post change.
+function mapCategoryRows(posts) {
+  const byCategory = new Map();
+  for (const p of posts) {
+    const slug = String((p && p.category) || '').toLowerCase();
+    if (!blogCategories.includes(slug)) continue;
+    const changed = new Date(p.updatedAt || p.createdAt || NaN).getTime();
+    const row = byCategory.get(slug) || { count: 0, latest: 0 };
+    row.count += 1;
+    if (changed > row.latest) row.latest = changed;
+    byCategory.set(slug, row);
+  }
+  return [...byCategory]
+    .filter(([, r]) => r.count >= blogCategories.MIN_INDEXABLE_POSTS && r.latest > 0)
+    .map(([slug, r]) => ({ loc: 'blogs/' + slug, lastmod: new Date(r.latest).toISOString().split('T')[0], priority: '0.6', changefreq: 'weekly' }));
+}
+
+// Listed only once a story is published (the page is noindex until then).
+async function fetchStoriesPage() {
+  try {
+    const res = await axios.get(`${API_URL}/api/success-stories?page=1&limit=1`, { timeout: 5000 });
+    const rows = Array.isArray(res.data && res.data.data) ? res.data.data : [];
+    return rows.length
+      ? [{ loc: 'success-stories', sourceFile: 'views/pages/success-stories.ejs', priority: '0.6', changefreq: 'weekly' }]
+      : [];
+  } catch (err) {
+    console.warn('⚠️ Success stories unavailable for the sitemap:', err.message);
+    return [];
+  }
+}
+
 async function fetchCategoryPages() {
   try {
-    const res = await axios.get(`${API_URL}/api/blogs/categories`, { timeout: 5000 });
-    const rows = Array.isArray(res.data && res.data.data) ? res.data.data : [];
-    const today = new Date().toISOString().split('T')[0];
-    return rows
-      .filter((r) => r && r.category && Number(r.count) > 0)
-      .map((r) => String(r.category).toLowerCase())
-      .filter((slug) => blogCategories.includes(slug))
-      .map((slug) => ({ loc: 'blogs/' + slug, lastmod: today, priority: '0.6', changefreq: 'weekly' }));
+    const res = await axios.get(`${API_URL}/api/blogs/all-published`, { timeout: 5000 });
+    return mapCategoryRows(Array.isArray(res.data && res.data.data) ? res.data.data : []);
   } catch (err) {
     console.warn('⚠️ Blog categories unavailable for the sitemap:', err.message);
     return null;
@@ -108,7 +132,7 @@ async function fetchCategoryPages() {
 }
 
 const generateSitemap = async () => {
-  const [fetched, biodataFetched] = await Promise.all([fetchCategoryPages(), fetchBiodataPages()]);
+  const [fetched, biodataFetched, storiesPages] = await Promise.all([fetchCategoryPages(), fetchBiodataPages(), fetchStoriesPage()]);
   if ((fetched === null || biodataFetched === null) && countUrls(realTarget(sitemapPath('sitemap-main.xml'))) > 0) {
     // Without the API the category/biodata URLs would silently drop out; keep the file as it is.
     console.warn('⚠️ sitemap-main.xml: keeping the previous file');
@@ -116,7 +140,7 @@ const generateSitemap = async () => {
   }
   const categoryPages = fetched || [];
   const biodataPages = biodataFetched || [];
-  const all = [...pages, ...categoryPages, ...biodataPages].map((page) => ({
+  const all = [...pages, ...storiesPages, ...categoryPages, ...biodataPages].map((page) => ({
     ...page,
     lastmod: page.lastmod || getLastmodFromFile(page.sourceFile),
   }));
@@ -141,4 +165,5 @@ ${all.map((page) => `  <url>
 module.exports = generateSitemap;
 module.exports.pages = pages;
 module.exports.mapBiodataRows = mapBiodataRows;
+module.exports.mapCategoryRows = mapCategoryRows;
 module.exports.fetchBiodataPages = fetchBiodataPages;

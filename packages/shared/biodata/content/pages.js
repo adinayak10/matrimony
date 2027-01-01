@@ -63,7 +63,7 @@ const landing = {
         `<li><strong>The same file on every screen.</strong> Fonts are embedded in the PDF, so it looks the same on a phone, a laptop or a printout, Hindi text included.</li>` +
         `<li><strong>Keep private details off the page.</strong> Keep your date of birth, birth time, phone number or address in the draft but leave them off the printed biodata, and add your own fields to any section for details the form does not cover.</li>` +
         `</ul>` +
-        `<p>Not sure what to include or in which order? Read our <a href="/marriage-biodata-format">marriage biodata format guide</a> first. The maker follows the same structure, so the two work well together.</p>`,
+        `<p>Not sure what to include or in which order? Look through the <a href="/biodata-maker/templates">biodata templates</a> first. Each one shows the sections families expect, in the usual order.</p>`,
     },
     {
       type: 'richText',

@@ -14,7 +14,12 @@ function toEnumValue(slug) {
   return i === -1 ? null : ENUM[i];
 }
 
+// A category with fewer published posts than this is noindex and left out of
+// the sitemap; it becomes indexable by itself once it has enough posts.
+const MIN_INDEXABLE_POSTS = 3;
+
 module.exports = blogCategories;
+module.exports.MIN_INDEXABLE_POSTS = MIN_INDEXABLE_POSTS;
 module.exports.ENUM = ENUM;
 module.exports.toEnumValue = toEnumValue;
 module.exports.isCategory = (slug) => toEnumValue(slug) !== null;

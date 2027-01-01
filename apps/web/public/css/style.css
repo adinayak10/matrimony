@@ -451,7 +451,25 @@ img{
     text-transform: uppercase;
 }
 
-.head-top ul li a:hover {
+.head-top ul li .ser-open {
+    display: inline-block;
+    color: rgb(234, 208, 176);
+    font-size: 11px;
+    font-weight: 500;
+    background: none;
+    border: 0;
+    border-right: 1px solid rgba(255, 255, 255, 0.19);
+    border-radius: 0;
+    padding: 10px 15px;
+    cursor: pointer;
+}
+
+.head-top ul li .ser-open i {
+    font-size: 14px;
+}
+
+.head-top ul li a:hover,
+.head-top ul li .ser-open:hover {
     background: rgb(238, 231, 213);
     color: rgb(90, 60, 7);
 }
@@ -4711,8 +4729,11 @@ span.mail::before {
     color: rgb(255, 255, 255);
 }
 
-.prof-rhs-help h3 {
+.prof-rhs-help .prof-rhs-tit {
     font-size: 23px;
+    font-weight: 500;
+    line-height: 1.2;
+    margin-bottom: 8px;
     color: #fff;
 }
 

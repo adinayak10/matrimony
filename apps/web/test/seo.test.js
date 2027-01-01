@@ -118,11 +118,11 @@ test('breadcrumb.ejs: Home once, JSON-LD list, nothing without crumbs', () => {
   assert.equal(render('partials/breadcrumb.ejs', { breadcrumbs: [] }).trim(), '');
 });
 
-test('regional-links.ejs renders states with nested cities and nothing when empty', () => {
+test('regional-links.ejs renders states only (cities are noindex) and nothing when empty', () => {
   const regionalIndex = [{ state: 'Telangana', slug: 'banjara-matrimony-telangana', cities: [{ name: 'Hyderabad', slug: 'banjara-matrimony-hyderabad' }] }];
   const html = render('partials/regional-links.ejs', { regionalIndex, heading: 'By State' });
   assert.match(html, /href="\/banjara-matrimony-telangana"/);
-  assert.match(html, /href="\/banjara-matrimony-hyderabad"/);
+  assert.doesNotMatch(html, /banjara-matrimony-hyderabad/);
   assert.match(html, /By State/);
   assert.equal(render('partials/regional-links.ejs', { regionalIndex: [] }).trim(), '');
 });

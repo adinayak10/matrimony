@@ -147,9 +147,14 @@ test('daily-matches, saved-searches, share-success-story render with and without
   assert.match(share, /id="storyConsent"/);
 });
 
-test('SEO wiring: sitemap lists /success-stories, robots blocks the member pages', () => {
-  const { pages } = require('../utils/generateSitemap');
-  assert.ok(pages.some((p) => p.loc === 'success-stories'));
+test('SEO wiring: /success-stories is not a static sitemap entry, robots blocks the member pages', () => {
+  const { pages, mapCategoryRows } = require('../utils/generateSitemap');
+  assert.ok(!pages.some((p) => p.loc === 'success-stories'), 'added only when a story is published');
+  const post = (category, updatedAt) => ({ category, updatedAt });
+  assert.deepEqual(
+    mapCategoryRows([post('Tips', '2026-10-01'), post('Tips', '2026-12-05'), post('Tips', '2026-11-01'), post('Culture', '2026-12-30'), post('Nope', '2026-12-30')])
+      .map((r) => [r.loc, r.lastmod]),
+    [['blogs/tips', '2026-12-05']]);
   for (const loc of ['daily-matches', 'saved-searches', 'verify-profile', 'share-success-story']) {
     assert.ok(!pages.some((p) => p.loc === loc), loc + ' must not be in the sitemap');
   }

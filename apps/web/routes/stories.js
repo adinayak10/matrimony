@@ -66,6 +66,8 @@ router.get('/success-stories', optionalUser, async (req, res, next) => {
       ...(page > 1 ? { title: `${title} - Page ${page}`, prev: pageUrl(page - 1) } : {}),
       ...(page < totalPages ? { next: pageUrl(page + 1) } : {}),
       canonical: pageUrl(page),
+      // Empty list confirmed by the API (not an outage): keep the page out of the index.
+      ...(body && !stories.length ? { robots: 'noindex, follow' } : {}),
       jsonLd: [successStoriesJsonLd(stories, { url: SITE_URL + pageUrl(page), page, pageSize: PAGE_SIZE, imageUrl: photoUrl })],
     }),
     stories,
