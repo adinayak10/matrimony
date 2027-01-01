@@ -46,58 +46,50 @@ const PAGES = {
         mainEntity: [
           {
             "@type": "Question",
-            name: "What is Banjara Matrimony?",
-            acceptedAnswer: {
+            "name": "What is Banjara Matrimony?",
+            "acceptedAnswer": {
               "@type": "Answer",
-              text: "Banjara Matrimony refers to the matrimonial matchmaking service exclusively for the Banjara community (also known as Lambani, Lambadi, Gormati, or Sugali). BanjaraMatch.com is a free matrimony platform for this community."
+              "text": "Banjara Matrimony is the process of finding a life partner within the Banjara community (also known as Lambani, Lambadi, Gormati, or Sugali). BanjaraMatch.com is a free matrimony platform for the Banjara community."
             }
           },
           {
             "@type": "Question",
-            name: "Is BanjaraMatch a free Banjara matrimony site?",
-            acceptedAnswer: {
+            "name": "Is BanjaraMatch a free Banjara matrimony site?",
+            "acceptedAnswer": {
               "@type": "Answer",
-              text: "Yes, BanjaraMatch.com is 100% free for all Banjara community members. Registration, profile browsing, sending interests, and chatting are all completely free — no hidden charges."
+              "text": "Yes! BanjaraMatch.com is 100% free for all Banjara community members. Registration, browsing profiles, sending interests, and chatting are completely free — no hidden charges, no subscription fees. Unlike other paid matrimony sites, we believe every Banjara family deserves access to a quality matrimony service at no cost."
             }
           },
           {
             "@type": "Question",
-            name: "How to find Banjara brides and grooms on BanjaraMatch?",
-            acceptedAnswer: {
+            "name": "How to find Banjara brides and grooms on BanjaraMatch?",
+            "acceptedAnswer": {
               "@type": "Answer",
-              text: "To find Banjara brides and grooms, register free on BanjaraMatch.com, complete your profile, and browse Banjara matrimony profiles. Use filters like age, height, gotra, education and profession to find your best match."
+              "text": "Register free on BanjaraMatch.com, complete your profile, and browse Banjara matrimony profiles. Use filters like age, height, gotra, education, and profession to find your ideal Banjara bride or groom."
             }
           },
           {
             "@type": "Question",
-            name: "What is Lambani or Lambadi Matrimony?",
-            acceptedAnswer: {
+            "name": "What is Lambani / Lambadi Matrimony?",
+            "acceptedAnswer": {
               "@type": "Answer",
-              text: "Lambani (also called Lambadi) matrimony is matrimonial matchmaking for the Lambani sub-group of the Banjara community, primarily found in Karnataka, Andhra Pradesh, and Telangana. Lambani families can register and search on BanjaraMatch for free."
+              "text": "Lambani (Lambadi) Matrimony is matrimonial matchmaking for the Lambani sub-group of the Banjara community, primarily found in Karnataka, Andhra Pradesh, and Telangana. Lambani families can register and search on BanjaraMatch for free."
             }
           },
           {
             "@type": "Question",
-            name: "What is Gor Banjara Matrimony?",
-            acceptedAnswer: {
+            "name": "Is there a Banjara Matrimony app available?",
+            "acceptedAnswer": {
               "@type": "Answer",
-              text: "Gor Banjara Matrimony is the matrimonial service for the Gor Banjara sub-community. BanjaraMatch.com supports all Banjara sub-communities including Gor Banjara, Lambani, Gormati, Sugali, and Vanjari matrimony."
+              "text": "Yes! The BanjaraMatch Banjara Matrimony App is available for Android with match suggestions, notifications, profile management, and chat. Download it free from our website."
             }
           },
           {
             "@type": "Question",
-            name: "How do I register for Banjara Matrimony on BanjaraMatch?",
-            acceptedAnswer: {
+            "name": "What is Gor Banjara Matrimony?",
+            "acceptedAnswer": {
               "@type": "Answer",
-              text: "Registration is free and takes only 2 minutes. Visit www.banjaramatch.com/register, fill in your basic details, add your photo and preferences, and start browsing Banjara matrimony profiles."
-            }
-          },
-          {
-            "@type": "Question",
-            name: "Is there a Banjara Matrimony app available?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: "Yes! The BanjaraMatch Banjara Matrimony app is available for Android. Download it from banjaramatch.com/banjara-matrimony-app. It has match suggestions, notifications and chat."
+              "text": "Gor Banjara Matrimony is the matrimonial service specifically for the Gor Banjara sub-community. BanjaraMatch.com serves all Banjara sub-communities including Gor Banjara, Lambani, Gormati, Sugali, and Vanjari matrimony under one free platform."
             }
           }
         ]
@@ -638,34 +630,42 @@ const PAGES = {
         mainEntity: [
           {
             "@type": "Question",
-            name: "What is Lambadi matrimony?",
-            acceptedAnswer: {
+            "name": "What is Lambadi matrimony?",
+            "acceptedAnswer": {
               "@type": "Answer",
-              text: "Lambadi matrimony refers to the matchmaking and marriage process within the Lambadi community, also known as Lambada, Sugali, or Banjara in different states. BanjaraMatch is a free matrimony platform for the Lambadi/Banjara community, for families in Telangana, Andhra Pradesh, Karnataka, Maharashtra, and all of India."
+              "text": "Lambadi matrimony refers to the matchmaking and marriage process within the Lambadi community — also known as Lambada, Sugali, or Banjara in different states. BanjaraMatch is a free matrimony platform for this community, for families in Telangana, Andhra Pradesh, Karnataka, Maharashtra, and all of India."
             }
           },
           {
             "@type": "Question",
-            name: "Is BanjaraMatch free for Lambadi matrimony?",
-            acceptedAnswer: {
+            "name": "Is BanjaraMatch free for Lambadi matrimony?",
+            "acceptedAnswer": {
               "@type": "Answer",
-              text: "Yes. BanjaraMatch is 100% free — no registration fee, no messaging charges, and no subscription required. You can browse Lambadi profiles, send interests, and connect with matches completely free."
+              "text": "Yes — 100% free. No registration fee, no messaging charges, no subscription required. You can browse Lambadi profiles, send interests, and connect with matches completely free on BanjaraMatch."
             }
           },
           {
             "@type": "Question",
-            name: "What is the difference between Lambadi, Lambada, Banjara, and Sugali?",
-            acceptedAnswer: {
+            "name": "What is the difference between Lambadi, Lambada, Banjara, and Sugali?",
+            "acceptedAnswer": {
               "@type": "Answer",
-              text: "Lambadi, Lambada, Sugali, Banjara, and Gormati are different regional names for the same community — a nomadic tribal group spread across South and Central India. In Telangana and Andhra Pradesh, they are commonly called Lambadi or Lambada. In Karnataka, the term Lambani is common. In Maharashtra, Gormati is widely used. In Rajasthan and North India, Banjara is the dominant term. BanjaraMatch serves all these communities under one platform."
+              "text": "Lambadi, Lambada, Sugali, Banjara, Lambani, and Gormati are different regional names for the same community. In Telangana and Andhra Pradesh, they are called Lambadi or Lambada. In Karnataka, Lambani is used. In Maharashtra, Gormati is common. In Rajasthan and North India, Banjara is the dominant term. BanjaraMatch serves all these communities on one platform."
             }
           },
           {
             "@type": "Question",
-            name: "How does Lambadi gotra work in marriage matching?",
-            acceptedAnswer: {
+            "name": "How does gotra work in Lambadi marriage matching?",
+            "acceptedAnswer": {
               "@type": "Answer",
-              text: "In Lambadi/Banjara tradition, marriage within the same gotra (clan) is strictly prohibited. BanjaraMatch includes gotra information in profile filters so users can find compatible matches from different gotras. The BanjaraMatch platform also has a blog post explaining Banjara gotra rules and compatibility in detail."
+              "text": "In Lambadi tradition, marriage within the same gotra (clan) is strictly prohibited. BanjaraMatch includes gotra in all profiles and matching filters so you only see gotra-compatible matches. View the complete Banjara gotra list and marriage rules here."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can parents use BanjaraMatch to find a Lambadi match for their child?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. A parent can help create and manage the profile with the son's or daughter's consent. The gotra filter and the verified badge help families shortlist matches."
             }
           }
         ]
@@ -694,26 +694,34 @@ const PAGES = {
         mainEntity: [
           {
             "@type": "Question",
-            name: "What is Gormati matrimony?",
-            acceptedAnswer: {
+            "name": "What is Gormati matrimony?",
+            "acceptedAnswer": {
               "@type": "Answer",
-              text: "Gormati matrimony refers to the matchmaking and marriage process within the Gormati community — the name used for the Banjara/Lambani community primarily in Maharashtra and Karnataka. Gormati people are part of the larger Banjara tribal community spread across India. BanjaraMatch is a free matrimony platform for the Gormati/Banjara/Lambani community."
+              "text": "Gormati matrimony refers to matchmaking and marriage within the Gormati community — the regional name for the Banjara/Lambani community in Maharashtra and Karnataka. BanjaraMatch is a free matrimony platform for this community, open to Gormati brides and grooms across India."
             }
           },
           {
             "@type": "Question",
-            name: "Is BanjaraMatch free for Gormati matrimony?",
-            acceptedAnswer: {
+            "name": "What is the difference between Gormati and Banjara?",
+            "acceptedAnswer": {
               "@type": "Answer",
-              text: "Yes, completely free. BanjaraMatch has no registration fee, no messaging charges, and no subscription plans. Gormati brides and grooms can register, browse profiles, and connect with matches 100% free."
+              "text": "Gormati is the name used by the Banjara community primarily in Maharashtra. In Karnataka the same community calls itself Lambani. In Telangana/AP they are Lambadi/Sugali. In North India they are Banjara. All these are regional names for the same tribal community — and BanjaraMatch serves all of them on one platform."
             }
           },
           {
             "@type": "Question",
-            name: "What is the difference between Gormati, Banjara, and Lambani?",
-            acceptedAnswer: {
+            "name": "Can families from Nanded, Nagpur or Aurangabad use BanjaraMatch?",
+            "acceptedAnswer": {
               "@type": "Answer",
-              text: "Gormati, Banjara, and Lambani are regional names for the same nomadic tribal community across India. Gormati is the name used mainly in Maharashtra and parts of Karnataka. Lambani is used in most of Karnataka. Banjara is used in Rajasthan, UP, and North India. Lambadi/Lambada/Sugali are used in Telangana and Andhra Pradesh. BanjaraMatch serves all these communities together."
+              "text": "Yes. Registration is free and open to Gormati/Banjara families anywhere in India, including Nanded, Nagpur, Aurangabad, Nashik, Pune and Solapur in Maharashtra, and Belgaum, Bidar, Raichur and Dharwad in Karnataka. The number of profiles from each city varies."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How are gotra rules handled in Gormati matrimony?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In Gormati/Banjara tradition, marriage within the same gotra is strictly prohibited. BanjaraMatch asks for gotra on every new profile and uses it in matching. See our complete Banjara gotra list and marriage rules."
             }
           }
         ]
