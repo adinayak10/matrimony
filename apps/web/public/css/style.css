@@ -3955,6 +3955,7 @@ span.mail::before {
     position: absolute;
     top: 100%;
     left: -9000px;
+    width: 100%; /* without it a long list stretches from -9000px across the page when closed */
     z-index: 1060;
     padding: 6px;
 }
