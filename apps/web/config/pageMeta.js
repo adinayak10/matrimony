@@ -730,7 +730,7 @@ const PAGES = {
   },
   history: {
     title: "Banjara Community History — Origin, Culture & Heritage of Banjara People | BanjaraMatch",
-    description: "Complete history of the Banjara community — origins, Rajput ancestry, trade routes, the Tanda system, culture, and state-wise spread across India.",
+    description: "Complete history of the Banjara community — origins, trade routes, the Tanda system, Sant Sevalal Maharaj, culture, and official category by state.",
     keywords: [
       "Banjara community history",
       "Banjara origin",
@@ -757,7 +757,7 @@ const PAGES = {
         "@context": "https://schema.org",
         "@type": "Article",
         headline: "Banjara Community History — Origin, Culture and Heritage of the Banjara People",
-        description: "A comprehensive history of the Banjara community covering origins, Rajput ancestry theory, nomadic trade routes, the Tanda social system, culture, language (Gor Boli), state-wise spread, and famous personalities.",
+        description: "A comprehensive history of the Banjara community covering origins, trading caravans, Sant Sevalal Maharaj, the Tanda social system, culture, language (Gor Boli), state-wise spread, and famous personalities.",
         url: "https://www.banjaramatch.com/banjara-community-history",
         inLanguage: "en-IN",
         author: {
@@ -767,7 +767,7 @@ const PAGES = {
           "@id": "https://www.banjaramatch.com/#organization"
         },
         datePublished: "2026-06-17",
-        dateModified: "2026-06-17",
+        dateModified: "2027-01-02",
         mainEntityOfPage: {
           "@type": "WebPage",
           "@id": "https://www.banjaramatch.com/banjara-community-history"
@@ -779,42 +779,66 @@ const PAGES = {
         mainEntity: [
           {
             "@type": "Question",
-            name: "Who are the Banjara people?",
-            acceptedAnswer: {
+            "name": "Who are the Banjara people?",
+            "acceptedAnswer": {
               "@type": "Answer",
-              text: "The Banjara are a nomadic community of India with an estimated population of over 3 crore (30 million). They are known by different names across India — Lambadi in Telangana and Andhra Pradesh, Lambani in Karnataka, Gormati in Maharashtra, and Sugali in some parts of AP. Historically, they were the largest trading and transport community in pre-colonial India, carrying salt, grain, and goods across the subcontinent using large caravans of bullocks."
+              "text": "The Banjara are a community of India with a history of travelling trade. They are known as Lambadi in Telangana and Andhra Pradesh, Lambani in Karnataka, Gormati in Maharashtra, and Sugali in parts of Andhra Pradesh. In earlier centuries they carried grain, salt, and cattle across the subcontinent in bullock caravans called tandas."
             }
           },
           {
             "@type": "Question",
-            name: "What is the origin of the Banjara community?",
-            acceptedAnswer: {
+            "name": "What is the origin of the Banjara community?",
+            "acceptedAnswer": {
               "@type": "Answer",
-              text: "The origin of the Banjara community is widely debated. The most widely accepted theory is that they descended from Rajput clans who became nomadic traders after the fall of Rajput kingdoms in Rajasthan between the 12th and 16th centuries. Their surnames (gotras) like Rathod, Chavan, Pawar, and Jadhav match major Rajput clan names. Some scholars also suggest connections to ancient Romani people who migrated from India to Europe around the 11th century."
+              "text": "Many Banjara families trace their ancestry to Rajput clans of Rajasthan, and clan names such as Rathod, Chavan, Pawar, and Jadhav are shared with other communities. Historians do not agree on a single origin. Irfan Habib has argued that the groups known as Banjara may have come from different backgrounds."
             }
           },
           {
             "@type": "Question",
-            name: "What language do Banjara people speak?",
-            acceptedAnswer: {
+            "name": "What language do Banjara people speak?",
+            "acceptedAnswer": {
               "@type": "Answer",
-              text: "The Banjara community speaks Gor Boli (also called Lambadi, Banjari, or Gorboli), a distinct language with roots in old Rajasthani and Sanskrit. It has significant vocabulary overlap with Romani (the language of the European Roma people), which is cited as evidence of a shared ancient origin. Gor Boli is spoken across all states where Banjara communities live, though regional influences from Marathi, Telugu, Kannada, and Hindi have created distinct dialects."
+              "text": "Banjara families speak Gor Boli, also called Lambadi, Lamani, or Banjari. It is a western Indo-Aryan language close to the Rajasthani group and has no script of its own. The 2011 Census recorded about 48.6 lakh speakers."
             }
           },
           {
             "@type": "Question",
-            name: "What is a Tanda in Banjara culture?",
-            acceptedAnswer: {
+            "name": "What is a Tanda in Banjara culture?",
+            "acceptedAnswer": {
               "@type": "Answer",
-              text: "A Tanda is the traditional settlement or village unit of the Banjara community. Historically, a Tanda was a mobile caravan of Banjara families travelling together for trade. After the Banjara became settled (primarily in the 19th and 20th centuries), the Tanda became a permanent settlement — usually a cluster of Banjara families living together on the outskirts of a larger town or village. The Tanda chief (Nayak or Tanda Patel) is the traditional leader and arbitrator of disputes."
+              "text": "A Tanda is the traditional settlement unit of the Banjara community — originally a mobile caravan, today a permanent settlement of Banjara families. Every Tanda has a Tanda Nayak (leader) and a Tanda Panchayat (council of elders) that governs community affairs including marriage compatibility, disputes, and ceremonies."
             }
           },
           {
             "@type": "Question",
-            name: "What is the Banjara community's population in India?",
-            acceptedAnswer: {
+            "name": "What is the Banjara community's population in India?",
+            "acceptedAnswer": {
               "@type": "Answer",
-              text: "The Banjara community has an estimated population of over 3 crore (30 million) people in India. They are classified as Scheduled Tribe (ST) in several states including Andhra Pradesh, Telangana, Karnataka, and Maharashtra. Telangana and Andhra Pradesh have the largest Banjara/Lambadi populations, followed by Maharashtra (Gormati), Karnataka (Lambani), Rajasthan, Madhya Pradesh, Gujarat, and Delhi."
+              "text": "There is no official all-India count of the Banjara community. The 2011 Census counted 24,07,637 people in undivided Andhra Pradesh, of whom about 20.4 lakh lived in the districts that became Telangana, and 12,67,036 in Karnataka. States that list the community as OBC or Vimukta Jati, such as Maharashtra, Rajasthan, and Madhya Pradesh, have no caste-wise Census figure."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Banjara ST, SC or OBC?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It depends on the state. Banjara is listed as Scheduled Tribe in Telangana, Andhra Pradesh, Odisha, Jharkhand, and Bihar. It is Scheduled Caste in Karnataka, Delhi, and Himachal Pradesh. It is Vimukta Jati (VJ/DNT) in Maharashtra and OBC in Rajasthan and Madhya Pradesh. Lists can change, so check your state's current list."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are Banjara people Hindu?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Most Banjara families follow Hindu traditions. They revere Sant Sevalal Maharaj as their guru and worship Goddess Jagadamba, along with other deities such as Balaji. Guru Nanak is also held in great respect."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does Banjara mean?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The word is usually linked to the Sanskrit \"vanij\" or \"vanik\", meaning trader. Another view derives it from \"vana chara\", one who moves in the forest. Within the community, many people call themselves Gor."
             }
           }
         ]
