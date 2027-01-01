@@ -330,9 +330,7 @@
           <h1>Join Beta Testing Program</h1>
           <p class="subtitle">Get early access to advanced features before public release.<br>BanjaraMatch is FREE forever - beta testers experience new features first!</p>
           <div style="margin-top: 30px;">
-            <span id="slotsAvailable" class="slots-badge">
-              <i class="fa fa-users"></i> <span id="slotsCount">Loading...</span> Slots Available
-            </span>
+            <span class="slots-badge"><i class="fa fa-users"></i> Applications are open</span>
           </div>
         </div>
       </div>
@@ -454,30 +452,6 @@
 // Deferred bundle (partials/scripts.ejs): page code runs once the DOM and the deferred scripts are ready.
 document.addEventListener('DOMContentLoaded', function () {
     $(document).ready(function() {
-      // Load available slots count
-      function loadSlots() {
-        $.ajax({
-          url: 'https://api.banjaramatch.com/api/beta-tester/stats',
-          type: 'GET',
-          success: function(response) {
-            const total = response.data.total || 0;
-            const maxSlots = 15; // Total slots available
-            const available = maxSlots - total;
-            $('#slotsCount').text(available > 0 ? available : 0);
-            
-            // Disable form if no slots available
-            if (available <= 0) {
-              $('#betaTesterForm').html('<div class="alert alert-warning" style="text-align:center; padding: 20px;"><strong>🚫 Beta Program Full</strong><br>All beta slots are currently filled. Check back later for new openings.</div>');
-            }
-          },
-          error: function() {
-            $('#slotsCount').text('Limited');
-          }
-        });
-      }
-      
-      loadSlots();
-
       // Handle form submission
       $('#betaTesterForm').on('submit', function(e) {
         e.preventDefault();
@@ -515,9 +489,6 @@ document.addEventListener('DOMContentLoaded', function () {
             $('html, body').animate({
               scrollTop: $('#successMessage').offset().top - 100
             }, 500);
-
-            // Reload slot count
-            loadSlots();
 
             // Track conversion
             if (typeof gtag !== 'undefined') {

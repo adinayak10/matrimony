@@ -24,7 +24,7 @@
                 <span>Apply for Beta Access</span>
                 <i class="fa fa-arrow-right"></i>
               </a>
-              <p class="beta-urgency" id="bannerSlotsCount">⚡ Limited Beta Spots Available!</p>
+              <p class="beta-urgency">Applications are open</p>
             </div>
           </div>
         </div>
@@ -268,24 +268,3 @@
   }
 </style>
 
-<script>
-  // Load dynamic slot count for banner (vanilla JS - no jQuery dependency)
-  document.addEventListener('DOMContentLoaded', function() {
-    fetch('https://api.banjaramatch.com/api/beta-tester/stats')
-      .then(function(res) { return res.json(); })
-      .then(function(response) {
-        var el = document.getElementById('bannerSlotsCount');
-        if (!el) return;
-        var total = (response.data && response.data.total) || 0;
-        var maxSlots = 15;
-        var available = maxSlots - total;
-        el.textContent = available > 0
-          ? '⚡ Only ' + available + ' Beta Spots Left!'
-          : '🔥 Beta Program Full - Join Waitlist!';
-      })
-      .catch(function() {
-        var el = document.getElementById('bannerSlotsCount');
-        if (el) el.textContent = '⚡ Limited Beta Spots Available!';
-      });
-  });
-</script>
