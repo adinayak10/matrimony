@@ -6,6 +6,7 @@ const { listOf, cachedPost, upstreamStatus } = require('../utils/apiHelpers');
 const { optionalUser, ensureAuth, redirectIfAuthenticated, checkProfileCompletion } = require('../middleware/session');
 const { SwrCache } = require('../utils/swrCache');
 const blogCategories = require('../config/blogCategories');
+const { surnameRows } = require('../utils/gotraSurnames');
 const { pageMeta } = require('../config/pageMeta');
 const { robotsFor, uniqueCmsWords } = require('../utils/regionalIndexing');
 const cityPageTemplates = require('../config/cityPageTemplates');
@@ -84,6 +85,16 @@ function blogPostingJsonLd(blog, url) {
   };
 }
 
+// One list for the visible FAQ and its FAQPage schema, so they cannot drift apart.
+const gotraFaqs = (count) => [
+  ['What is a Banjara gotra?','A Banjara gotra is a patrilineal clan identifier — a unique lineage name passed from father to children. In the Banjara community, gotra determines marriage eligibility: same-gotra marriage is strictly forbidden (gotra exogamy). Every Banjara person belongs to one gotra, inherited from their father.'],
+  ['How many gotras are there in the Banjara community?','The BanjaraMatch database contains ' + count + ' documented Banjara gotras verified from community records across Telangana, Andhra Pradesh, Maharashtra, Karnataka, Rajasthan, Gujarat, and Madhya Pradesh. The actual number may be higher as some regional gotras are not yet recorded.'],
+  ['What is the difference between a Banjara gotra and a clan?','A clan (Gor Samuh) is a broader grouping of multiple related gotras that share common ancestral origin. For example, the Rathod clan contains gotras Ramavath, Nenavath, Rajavath, Banoth, Turi — all from the same ancient ancestor. A gotra is the specific individual lineage name within a clan. For marriage eligibility, the gotra level must match — not just the clan.'],
+  ['Can Banjara from the same gotra marry?','No. Same-gotra marriage (sagotra vivah) is strictly forbidden. People sharing a gotra are considered siblings regardless of actual blood distance. This is enforced by the Tanda Panchayat and applies universally across all states. Violation results in social exclusion. On BanjaraMatch, gotra filtering ensures only compatible profiles are shown.'],
+  ['Why are Banjara gotras written differently in different states?','The same Banjara gotra is spelled/pronounced differently across states due to regional language influence. "Banoth" becomes "Bhanoth" in Maharashtra and "Vanoth" in Karnataka. "Rathod" becomes "Rathore" in Rajasthan. These are spelling variations of the same gotra and count as the same for marriage purposes.'],
+  ['What is a Gor Samuh?','Gor Samuh means "Gor group" — where "Gor" is the Banjara community\'s self-designation and "Samuh" means group. A Gor Samuh is a major clan — a large lineage group containing multiple individual gotras that trace descent from the same ancestor. There are 4 major Gor Samuh documented here — Rathod, Pawar, Chavan, and Jadhav — representing the primary clan divisions of the Banjara community.'],
+];
+
 // Article + FAQPage for /banjara-gotra-list (counts come from the live gotra list).
 function gotraListJsonLd(count) {
   const org = { '@id': `${SITE_URL}/#organization` };
@@ -98,19 +109,13 @@ function gotraListJsonLd(count) {
       author: org,
       publisher: org,
       datePublished: '2026-06-17',
-      dateModified: '2026-06-17',
+      dateModified: '2027-01-02',
       mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE_URL}/banjara-gotra-list` },
     },
     {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
-      mainEntity: [
-        ['What is a Banjara gotra?', 'A Banjara gotra is a patrilineal clan identifier — a unique lineage name passed from father to children. In the Banjara community, gotra determines marriage eligibility: same-gotra marriage is strictly forbidden (gotra exogamy). Every Banjara person belongs to one gotra, inherited from their father.'],
-        ['How many gotras are there in the Banjara community?', `The BanjaraMatch database contains ${count} documented Banjara gotras verified from community records across Telangana, Andhra Pradesh, Maharashtra, Karnataka, Rajasthan, Gujarat, and Madhya Pradesh.`],
-        ['What is the difference between a Banjara gotra and a clan?', 'A clan (Gor Samuh) is a broader grouping of multiple related gotras sharing a common ancestral origin. A gotra is the specific individual lineage name within a clan. For marriage eligibility, you must match at the gotra level.'],
-        ['Can Banjara from the same gotra marry?', 'No. Same-gotra marriage is strictly forbidden. People sharing a gotra are considered siblings. This is enforced by the Tanda Panchayat across all states.'],
-        ['What are the major Banjara clans?', 'There are 4 major Banjara clans (Gor Samuh): Rathod (Bhukya), Pawar, Chavan (Chauhan), and Jadhav (Vadatiya). Each clan contains many individual gotras (Jaaths) — for example, the Rathod clan alone contains over 50 gotras, including Ramavath, Nenavath, and Rajavath. Banoth and Turi are usually grouped here too, though some sources classify them as independent clans rather than Rathod sub-divisions.'],
-      ].map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })),
+      mainEntity: gotraFaqs(count).map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })),
     },
   ];
 }
@@ -179,14 +184,20 @@ router.get('/banjara-gotra-list', optionalUser, async (req, res, next) => {
       return next(new UpstreamError('fetchGotraList returned no data', { path: '/api/fetchGotraList' }));
     }
     const clans = listOf(clanRes).sort((a, b) => (a.sortOrder || 99) - (b.sortOrder || 99));
-    const title = `Banjara Gotra List – ${gotras.length} Lambadi Gotras & Clans | BanjaraMatch`;
+    const title = `Banjara Gotra List – ${gotras.length} Gothrams, Surnames & Clans`;
     res.render('pages/banjara-gotra-list', {
       title,
-      meta: pageMeta('gotraList', { title, jsonLd: gotraListJsonLd(gotras.length) }),
+      meta: pageMeta('gotraList', {
+        title,
+        description: `All ${gotras.length} Banjara gotras (gothrams) by clan, with a caste and surname list, other spellings, marriage rules, and a free PDF chart.`,
+        jsonLd: gotraListJsonLd(gotras.length),
+      }),
       user: req.user || null,
       featuredBlogs: blogs,
       gotras,
       clans,
+      surnames: surnameRows(gotras, clans),
+      gotraFaqs: gotraFaqs(gotras.length),
       breadcrumbs: [{ name: 'Banjara Gotra List', url: '/banjara-gotra-list' }],
     });
   } catch (err) {

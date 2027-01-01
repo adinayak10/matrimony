@@ -103,6 +103,28 @@
       .clan-body{padding:12px 14px;}
       .gl-controls .d-flex{flex-wrap:wrap;gap:8px;}
     }
+    .gl-hero p.gl-answer{color:#fff;font-size:17px;margin-bottom:12px;}
+    .gl-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;}
+    .gl-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:8px;border:2px solid #f6af04;color:#f6af04;font-weight:700;font-size:14px;text-decoration:none;}
+    .gl-btn:hover,.gl-btn:focus{background:#f6af04;color:#1a1a1a;text-decoration:none;}
+    .gl-btn-main{background:#f6af04;color:#1a1a1a;}
+    .gl-btn-main:hover,.gl-btn-main:focus{background:#ffc233;border-color:#ffc233;}
+    .gl-sec{margin-top:44px;padding-top:36px;border-top:1px solid #f0e8d0;}
+    .gl-h2{font-size:21px;font-weight:800;color:#3b1a00;margin-bottom:10px;}
+    .gl-text{font-size:14px;color:#555;line-height:1.75;max-width:760px;margin-bottom:14px;}
+    .gl-text a{color:#a05000;text-decoration:underline;}
+    .gl-small{font-size:13px;color:#666;margin-top:12px;}
+    .gl-table-wrap{overflow-x:auto;border:1px solid #f0e8d0;border-radius:12px;}
+    .gl-table{width:100%;border-collapse:collapse;font-size:14px;background:#fff;}
+    .gl-caption{caption-side:top;padding:12px 14px;font-size:13px;color:#666;text-align:left;}
+    .gl-table thead th{background:#3b1000;color:#f6af04;padding:11px 14px;text-align:left;white-space:nowrap;}
+    .gl-table tbody th,.gl-table tbody td{padding:10px 14px;border-top:1px solid #f0e8d0;color:#444;text-align:left;vertical-align:top;}
+    .gl-table tbody th{color:#3b1a00;font-weight:700;}
+    .gl-table tr,.gl-table span[id]{scroll-margin-top:130px;}
+    .gl-table tr:target{background:#fff4d6;}
+    .gl-prompt{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:32px;padding:20px 24px;border:1px solid #f0d9a8;border-radius:14px;background:#fff7e8;}
+    .gl-prompt strong{display:block;font-size:17px;color:#3b1a00;}
+    .gl-prompt span{font-size:14px;color:#555;}
   </style>
 </head>
 
@@ -128,12 +150,17 @@
         <div class="col-lg-9">
           <div style="display:inline-block;background:rgba(246,175,4,.15);border:1px solid rgba(246,175,4,.4);color:#f6af04;padding:4px 14px;border-radius:20px;font-size:11px;font-weight:700;margin-bottom:16px;letter-spacing:.5px;">📚 COMPLETE BANJARA GOTRA REFERENCE</div>
           <h1>Complete Banjara <span>Gotra List</span> — <%= gotras.length %> Gotras &amp; Clans</h1>
+          <p class="gl-answer">This list has <strong><%= gotras.length %> Banjara gotras</strong>, grouped under <%= clans.length %> main clans: <%= clans.map(c => c.name).join(', ').replace(/, ([^,]*)$/, ' and $1') %>. Families also call a gotra a gothram, jath, or jaath. You take your gotra from your father, and you do not marry within it.</p>
           <p>Every documented Banjara gotra organised by major clan (Gor Samuh), with state-wise name variations across Telangana, Andhra Pradesh, Maharashtra, Karnataka, Rajasthan, Gujarat &amp; Madhya Pradesh.</p>
           <div class="gl-stat-row">
             <div class="gl-stat"><div class="gl-stat-num"><%= gotras.length %></div><div class="gl-stat-label">Total Gotras</div></div>
             <div class="gl-stat"><div class="gl-stat-num"><%= clans.length %></div><div class="gl-stat-label">Major Clans</div></div>
             <div class="gl-stat"><div class="gl-stat-num"><%= gotras.filter(g => g.clan).length %></div><div class="gl-stat-label">Clan-Mapped</div></div>
             <div class="gl-stat"><div class="gl-stat-num">7+</div><div class="gl-stat-label">States</div></div>
+          </div>
+          <div class="gl-actions">
+            <a class="gl-btn gl-btn-main" href="/docs/banjara-gotra-list.pdf" download data-track="gotra_pdf_download"><i class="fa fa-download" aria-hidden="true"></i> Download free PDF and chart</a>
+            <a class="gl-btn" href="#surname-list">Caste and surname list</a>
           </div>
         </div>
       </div>
@@ -360,6 +387,42 @@
       </div>
     </div><!-- /viewAz -->
 
+    <!-- ── SURNAMES ─────────────────────────────────────────────── -->
+    <section class="gl-sec" id="surname-list">
+      <div class="eyebrow">Surnames</div>
+      <h2 class="gl-h2">Banjara Caste and Surname List</h2>
+      <p class="gl-text">Banjara is the name of the community, or caste. Many families use their gotra or clan name as a surname, so one surname can be written in several ways. Find your surname below to see its clan and gotra.</p>
+      <p class="gl-text">The official category (ST, SC, OBC, or VJ/DNT) is not the same everywhere. It depends on the state that issues the certificate, not on the surname.</p>
+      <div class="gl-table-wrap" tabindex="0" role="region" aria-label="Banjara surname table">
+        <table class="gl-table">
+          <caption class="gl-caption">Surnames with a recorded clan, and other spellings we have on record</caption>
+          <thead><tr><th scope="col">Surname</th><th scope="col">Other spellings</th><th scope="col">Clan</th><th scope="col">Gotra</th></tr></thead>
+          <tbody>
+            <% surnames.forEach(r => { %>
+            <tr id="<%= r.id %>">
+              <th scope="row"><% r.aliasIds.forEach(a => { %><span id="<%= a %>"></span><% }); %><%= r.surname %></th>
+              <td><%= r.variants.join(', ') || '–' %></td>
+              <td><%= r.clan %></td>
+              <td><%= r.isClan ? 'Clan name. Ask the family for the gotra' : r.gotra %></td>
+            </tr>
+            <% }); %>
+          </tbody>
+        </table>
+      </div>
+      <p class="gl-text gl-small">A surname alone does not prove a gotra. Spellings and clan groupings differ between regions, so confirm with family elders before a match.</p>
+    </section>
+
+    <!-- ── SIGN-UP PROMPT ────────────────────────────────────────── -->
+    <% if (!user) { %>
+    <aside class="gl-prompt" aria-label="Find matches outside your gotra">
+      <div>
+        <strong>See matches outside your gotra</strong>
+        <span>Add your gotra when you register, and BanjaraMatch leaves it out of your matches. Free.</span>
+      </div>
+      <a class="gl-btn gl-btn-main" href="/register" data-track="signup_prompt_click" data-track-label="gotra_list">Register free</a>
+    </aside>
+    <% } %>
+
     <!-- ── REGIONAL NAMES & LANGUAGES ──────────────────────────────── -->
     <section style="margin-top:44px;padding-top:36px;border-top:1px solid #f0e8d0;">
       <div class="eyebrow">Regional Names</div>
@@ -400,20 +463,20 @@
       <div class="eyebrow">FAQ</div>
       <h2 style="font-size:21px;font-weight:800;color:#3b1a00;margin-bottom:18px;" id="faq">Frequently Asked Questions — Banjara Gotra</h2>
       <div style="max-width:800px;">
-        <% [
-          ['What is a Banjara gotra?','A Banjara gotra is a patrilineal clan identifier — a unique lineage name passed from father to children. In the Banjara community, gotra determines marriage eligibility: same-gotra marriage is strictly forbidden (gotra exogamy). Every Banjara person belongs to one gotra, inherited from their father.'],
-          ['How many gotras are there in the Banjara community?','The BanjaraMatch database contains ' + gotras.length + ' documented Banjara gotras verified from community records across Telangana, Andhra Pradesh, Maharashtra, Karnataka, Rajasthan, Gujarat, and Madhya Pradesh. The actual number may be higher as some regional gotras are not yet recorded.'],
-          ['What is the difference between a Banjara gotra and a clan?','A clan (Gor Samuh) is a broader grouping of multiple related gotras that share common ancestral origin. For example, the Rathod clan contains gotras Ramavath, Nenavath, Rajavath, Banoth, Turi — all from the same ancient ancestor. A gotra is the specific individual lineage name within a clan. For marriage eligibility, the gotra level must match — not just the clan.'],
-          ['Can Banjara from the same gotra marry?','No. Same-gotra marriage (sagotra vivah) is strictly forbidden. People sharing a gotra are considered siblings regardless of actual blood distance. This is enforced by the Tanda Panchayat and applies universally across all states. Violation results in social exclusion. On BanjaraMatch, gotra filtering ensures only compatible profiles are shown.'],
-          ['Why are Banjara gotras written differently in different states?','The same Banjara gotra is spelled/pronounced differently across states due to regional language influence. "Banoth" becomes "Bhanoth" in Maharashtra and "Vanoth" in Karnataka. "Rathod" becomes "Rathore" in Rajasthan. These are spelling variations of the same gotra and count as the same for marriage purposes.'],
-          ['What is a Gor Samuh?','Gor Samuh means "Gor group" — where "Gor" is the Banjara community\'s self-designation and "Samuh" means group. A Gor Samuh is a major clan — a large lineage group containing multiple individual gotras that trace descent from the same ancestor. There are 4 major Gor Samuh documented here — Rathod, Pawar, Chavan, and Jadhav — representing the primary clan divisions of the Banjara community.'],
-        ].forEach(item => { %>
+        <% gotraFaqs.forEach(item => { %>
         <div class="gl-faq-item">
           <button class="gl-faq-btn" onclick="glfaq(this)"><span><%= item[0] %></span><span class="gl-faq-icon">+</span></button>
           <div class="gl-faq-body"><p><%= item[1] %></p></div>
         </div>
         <% }); %>
       </div>
+    </section>
+
+    <!-- ── ABOUT THIS LIST ──────────────────────────────────────── -->
+    <section class="gl-sec" id="about-this-list">
+      <h2 class="gl-h2">About This List</h2>
+      <p class="gl-text">BanjaraMatch compiled this list from Banjara community websites, community records, and names shared by families. There is no official government list of Banjara gotras. <%= gotras.filter(g => !g.clan).length %> gotras have no confirmed clan yet, and we show them separately. Last reviewed: January 2027.</p>
+      <p class="gl-text">Is a gotra missing or spelled wrongly? <a href="/contact">Please tell us</a>. Read more about the community on our <a href="/banjara-community-history">Banjara history page</a>.</p>
     </section>
 
     <!-- ── CTA ─────────────────────────────────────────────────── -->

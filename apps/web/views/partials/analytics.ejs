@@ -44,6 +44,20 @@
     window.trackEvent('exception', { 'description': errorMessage, 'error_type': errorType, 'fatal': false });
   };
 </script>
+<script>
+  // Clicks on [data-track] and the APK link, and the first touch of the sign-up form.
+  // Sends the event name and a fixed label only, never form values.
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('[data-track],a[href*="/download-apk"]');
+    if (!a) return;
+    window.trackEvent(a.getAttribute('data-track') || 'apk_download', { 'event_label': a.getAttribute('data-track-label') || location.pathname });
+  });
+  document.addEventListener('focusin', function once(e) {
+    if (location.pathname !== '/register' || !e.target.closest('#registerForm')) return;
+    document.removeEventListener('focusin', once);
+    window.trackEvent('registration_start', {});
+  });
+</script>
 <% } else if (_debug) { %>
 <script>
   window.trackEvent = function(n, p) { console.log('[DEV] Track Event:', n, p); };

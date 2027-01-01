@@ -840,6 +840,7 @@ const PAGES = {
       "Sugali gotra"
     ],
     ogType: "article",
+    brandSuffix: false,
     jsonLdTemplate: true
   },
   accountDeletion: {
