@@ -28,8 +28,8 @@ const list = async (url, opts) => (await (await fetch(API + url, opts)).json()).
 @page{size:A4;margin:13mm 12mm}
 *{box-sizing:border-box}body{font:400 9.5pt/1.5 P,sans-serif;color:#2b1a0d;margin:0}
 h1{font-size:19pt;line-height:1.25;margin:0 0 4px;color:#3b1000}p{margin:0 0 8px}
-h2{font-size:11.5pt;margin:10px 0 4px;color:#8a4300;border-bottom:1.5px solid #f6af04;padding-bottom:2px;break-after:avoid}small{font-weight:400;color:#6b5846}
-ul{list-style:none;margin:0;padding:0;columns:5;column-gap:12px}li{break-inside:avoid;font-size:9pt}
+h2{font-size:11.5pt;margin:8px 0 3px;color:#8a4300;border-bottom:1.5px solid #f6af04;padding-bottom:2px;break-after:avoid}small{font-weight:400;color:#6b5846}
+ul{list-style:none;margin:0;padding:0;columns:5;column-gap:12px}li{break-inside:avoid;font-size:8.8pt;line-height:1.36}
 .pb{break-before:page}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:4px 8px;border-bottom:1px solid #ead9bb;vertical-align:top;font-size:9pt}thead{display:table-header-group}thead th{background:#3b1000;color:#fff}tr{break-inside:avoid}
 .note{font-size:8.5pt;color:#5a4938}</style></head><body>
 <h1>Banjara Gotra List: ${gotras.length} gotras by clan</h1>
