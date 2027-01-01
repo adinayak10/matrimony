@@ -49,7 +49,7 @@ const PAGES = {
             name: "What is Banjara Matrimony?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Banjara Matrimony refers to the matrimonial matchmaking service exclusively for the Banjara community (also known as Lambani, Lambadi, Gormati, or Sugali). BanjaraMatch.com is India's free dedicated Banjara matrimony platform."
+              text: "Banjara Matrimony refers to the matrimonial matchmaking service exclusively for the Banjara community (also known as Lambani, Lambadi, Gormati, or Sugali). BanjaraMatch.com is a free matrimony platform for this community."
             }
           },
           {
@@ -65,7 +65,7 @@ const PAGES = {
             name: "How to find Banjara brides and grooms on BanjaraMatch?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "To find Banjara brides and grooms, register free on BanjaraMatch.com, complete your profile, and browse verified Banjara matrimony profiles. Use filters like age, location, sub-community (Lambani, Gormati, Sugali), and education to find your best match."
+              text: "To find Banjara brides and grooms, register free on BanjaraMatch.com, complete your profile, and browse Banjara matrimony profiles. Use filters like age, height, gotra, education and profession to find your best match."
             }
           },
           {
@@ -73,7 +73,7 @@ const PAGES = {
             name: "What is Lambani or Lambadi Matrimony?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Lambani (also called Lambadi) matrimony is matrimonial matchmaking for the Lambani sub-group of the Banjara community, primarily found in Karnataka, Andhra Pradesh, and Telangana. BanjaraMatch has the largest collection of Lambani matrimony profiles in India."
+              text: "Lambani (also called Lambadi) matrimony is matrimonial matchmaking for the Lambani sub-group of the Banjara community, primarily found in Karnataka, Andhra Pradesh, and Telangana. Lambani families can register and search on BanjaraMatch for free."
             }
           },
           {
@@ -89,7 +89,7 @@ const PAGES = {
             name: "How do I register for Banjara Matrimony on BanjaraMatch?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Registration is free and takes only 2 minutes. Visit www.banjaramatch.com/register, fill in your basic details, add your photo and preferences, and start browsing verified Banjara matrimony profiles immediately."
+              text: "Registration is free and takes only 2 minutes. Visit www.banjaramatch.com/register, fill in your basic details, add your photo and preferences, and start browsing Banjara matrimony profiles."
             }
           },
           {
@@ -97,7 +97,7 @@ const PAGES = {
             name: "Is there a Banjara Matrimony app available?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Yes! The BanjaraMatch Banjara Matrimony app is available for Android. Download it from banjaramatch.com/banjara-matrimony-app. It features AI-powered matching, instant notifications, and chat."
+              text: "Yes! The BanjaraMatch Banjara Matrimony app is available for Android. Download it from banjaramatch.com/banjara-matrimony-app. It has match suggestions, notifications and chat."
             }
           }
         ]
@@ -218,7 +218,7 @@ const PAGES = {
             name: "Is BanjaraMatch really free?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Yes. Registration, browsing profiles, sending interests, chatting, and video calls are all completely free, with no hidden charges or premium paywall — unlike most matrimony platforms that charge for contact details or messaging."
+              text: "Yes. Registration, browsing profiles, sending interests and chatting are all completely free, with no hidden charges or premium paywall."
             }
           },
           {
@@ -250,7 +250,7 @@ const PAGES = {
             name: "Can I search for matches by gotra and sub-community?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Yes. Every profile on BanjaraMatch includes gotra and sub-community details (Lambadi, Gormati, Lambani, Gor Banjara, Sugali), and you can filter your search by these fields alongside location, age, education, and profession."
+              text: "You can filter by gotra, along with age, height, marital status, education, profession and income. There is no sub-community filter: Lambadi, Lambani, Gormati, Gor Banjara and Sugali members are all searched together."
             }
           },
           {
@@ -266,7 +266,7 @@ const PAGES = {
             name: "How does AI matching work on BanjaraMatch?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "BanjaraMatch uses AI-assisted compatibility scoring that factors in gotra and sub-community compatibility, location, age preferences, education, profession, and stated preferences, to surface more relevant matches instead of an unfiltered list of every profile."
+              text: "BanjaraMatch compares each profile with the partner preferences you set, such as age, height, education, profession, income, marital status and lifestyle, and shows a match percentage. Members of your own gotra are left out of your matches."
             }
           },
           {
@@ -274,7 +274,7 @@ const PAGES = {
             name: "Is my data and privacy safe on BanjaraMatch?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Yes. Data is encrypted, you control who can view your contact details, and profiles are not indexed or exposed publicly outside the platform. See our Privacy Policy and Child Safety Policy for full details."
+              text: "Yes. The site uses an encrypted (HTTPS) connection, your phone number and email are hidden unless you choose to show them, and member profiles are only open to logged-in members. See our Privacy Policy and Child Safety Policy for full details."
             }
           },
           {
@@ -298,7 +298,7 @@ const PAGES = {
             name: "Can I use BanjaraMatch on mobile?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Yes. BanjaraMatch has a free mobile app for Android with the same AI matching, chat, and video call features as the website."
+              text: "Yes. BanjaraMatch has a free mobile app for Android with the same matching and chat features as the website."
             }
           },
           {
@@ -330,8 +330,8 @@ const PAGES = {
     ]
   },
   features: {
-    title: "BanjaraMatch Features – India's First Free AI-Powered Banjara Matrimony Platform",
-    description: "Discover why BanjaraMatch is India's first free Banjara matrimony platform — AI matching, verified profiles, real-time chat, nearby matches, and more.",
+    title: "BanjaraMatch Features – Free Banjara Matrimony Platform",
+    description: "See what you get free on BanjaraMatch: gotra-aware search, match percentage, ID-checked badges, real-time chat, privacy controls and an Android app.",
     keywords: [
       "banjara matrimony features",
       "free banjara matrimony",
@@ -354,8 +354,8 @@ const PAGES = {
           price: "0",
           priceCurrency: "INR"
         },
-        description: "India's first completely free Banjara matrimony platform and app. Smart AI matching, verified profiles, real-time chat, nearby GPS matching, Match Radar, and more – all free.",
-        featureList: "Smart Match Scoring, Manual Profile Verification, Real-Time Chat, Advanced Search Filters, Daily AI Matches, Privacy Controls, Nearby GPS Matches, AI Match Radar, Push Notifications, Mobile App",
+        description: "Free Banjara matrimony platform and Android app with gotra-aware search, match percentage, optional ID verification, real-time chat and privacy controls.",
+        featureList: "Match Percentage, Optional ID Verification, Real-Time Chat, Gotra and Preference Filters, Daily Matches, Privacy Controls, Nearby Search (Android app), Push Notifications, Android App",
         author: {
           "@id": "https://www.banjaramatch.com/#organization"
         }
@@ -441,7 +441,7 @@ const PAGES = {
   },
   login: {
     title: "Banjara Matrimony | Find Your Perfect Life Partner - Banjaramatch.com",
-    description: "BanjaraMatch.com is the most trusted Banjara matrimony site to find your perfect life partner. Join now to explore verified Banjara profiles for marriage.",
+    description: "Sign in to BanjaraMatch.com, the free Banjara matrimony site, to browse Banjara profiles for marriage.",
     keywords: [
       "Banjara Matrimony",
       "BanjaraMatch",
@@ -460,8 +460,8 @@ const PAGES = {
     ]
   },
   register: {
-    title: "Register Free on BanjaraMatch | #1 Banjara Matrimony Website",
-    description: "Join the most trusted Banjara matrimony platform – BanjaraMatch.com. Create your free profile today and find your ideal Banjara bride or groom. 100% verified matches. Safe & secure.",
+    title: "Register Free on BanjaraMatch | Banjara Matrimony Website",
+    description: "Create your free Banjara matrimony profile on BanjaraMatch.com. Add your gotra, family and education details, and start looking for a Banjara bride or groom.",
     keywords: [
       "Banjara Matrimony",
       "BanjaraMatch",
@@ -514,7 +514,7 @@ const PAGES = {
   },
   terms: {
     title: "Terms & Conditions - BanjaraMatch | Free Banjara Matrimony",
-    description: "Terms and Conditions for BanjaraMatch - India's First Free Banjara Matrimony Platform"
+    description: "Terms and Conditions for BanjaraMatch, the free Banjara matrimony platform"
   },
   privacy: {
     title: "Privacy Policy - BanjaraMatch | Free Banjara Matrimony",
@@ -523,7 +523,7 @@ const PAGES = {
   app: {
     title: "Banjara Matrimony App - Find Lambadi Brides & Grooms | Free Download",
     brandSuffix: false,
-    description: "Download free Banjara matrimony app to find verified Lambadi & Lambani brides and grooms. Advanced matchmaking, video calls & instant chat. Available for Android.",
+    description: "Download free Banjara matrimony app to find verified Lambadi & Lambani brides and grooms. Gotra-aware matches and instant chat. Available for Android.",
     keywords: [
       "banjara matrimony",
       "banjara matrimony app",
@@ -563,7 +563,7 @@ const PAGES = {
           price: "0",
           priceCurrency: "INR"
         },
-        description: "Free Banjara matrimony app to find verified Lambadi and Lambani brides and grooms for marriage, with advanced matchmaking, video calls and instant chat.",
+        description: "Free Banjara matrimony app to find verified Lambadi and Lambani brides and grooms for marriage, with gotra-aware matches and instant chat.",
         author: {
           "@id": "https://www.banjaramatch.com/#organization"
         }
@@ -577,7 +577,7 @@ const PAGES = {
             name: "What is AI-powered matchmaking in BanjaraMatch app?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "BanjaraMatch uses artificial intelligence and machine learning algorithms to analyze your preferences, behavior, and profile details to suggest the most compatible Banjara matches. The AI learns from your interactions to provide increasingly accurate recommendations."
+              text: "BanjaraMatch compares each profile with the partner preferences you set and shows a match percentage. It looks at age, height, community, education, profession, income, marital status, diet, smoking, drinking and manglik status. Members of your own gotra are left out of your matches."
             }
           },
           {
@@ -585,7 +585,7 @@ const PAGES = {
             name: "Is the BanjaraMatch AI app free to download and use?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Yes, the BanjaraMatch app is completely free to download and use. All features including AI matchmaking, profile browsing, chat, and video calls are available at no cost for the Banjara community."
+              text: "Yes. The app is free to download and use. Creating a profile, browsing, sending interests, chatting and using search filters cost nothing, and there is no premium plan."
             }
           },
           {
@@ -593,7 +593,7 @@ const PAGES = {
             name: "Which phones support the BanjaraMatch AI matrimony app?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "The BanjaraMatch app works on Android devices running Android 5.0 or higher. It's optimized for all screen sizes from budget phones to flagship devices."
+              text: "The BanjaraMatch app works on phones running Android 7.0 or higher."
             }
           },
           {
@@ -601,15 +601,15 @@ const PAGES = {
             name: "How does the AI match profiles in the Banjara matrimony app?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Our AI analyzes multiple factors including age preferences, education, profession, location, family background, horoscope compatibility, subcaste preferences, and behavioral patterns to calculate compatibility scores and suggest matches with the highest potential for successful marriage."
+              text: "The match percentage compares a profile with the preferences you have filled in: age, height, community, education, profession, income, marital status, diet, smoking, drinking and manglik status. If you have not set any preferences, no percentage is shown. Horoscope details can be compared separately and do not change the percentage."
             }
           },
           {
             "@type": "Question",
-            name: "Can I video call matches in the BanjaraMatch app?",
+            name: "Can I chat with matches in the BanjaraMatch app?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Yes, the app includes secure in-app video calling feature allowing you to have face-to-face conversations with your matches without sharing personal phone numbers. This helps verify profiles and build connections safely."
+              text: "Yes. Once an interest is accepted, you can chat inside the app without sharing your phone number. You can block or report a member at any time."
             }
           }
         ]
@@ -618,7 +618,7 @@ const PAGES = {
   },
   lambadi: {
     title: "Lambadi Matrimony | Find Lambadi Brides & Grooms — BanjaraMatch",
-    description: "India's first free Lambadi matrimony platform. Find verified Lambadi brides & grooms from Telangana, Andhra Pradesh, Karnataka & across India.",
+    description: "Free Lambadi matrimony on BanjaraMatch. Find Lambadi brides and grooms from Telangana, Andhra Pradesh, Karnataka and across India.",
     keywords: [
       "Lambadi matrimony",
       "Lambadi brides",
@@ -641,7 +641,7 @@ const PAGES = {
             name: "What is Lambadi matrimony?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Lambadi matrimony refers to the matchmaking and marriage process within the Lambadi community, also known as Lambada, Sugali, or Banjara in different states. BanjaraMatch is India's first dedicated free matrimony platform exclusively for the Lambadi/Banjara community, connecting verified Lambadi brides and grooms across Telangana, Andhra Pradesh, Karnataka, Maharashtra, and all of India."
+              text: "Lambadi matrimony refers to the matchmaking and marriage process within the Lambadi community, also known as Lambada, Sugali, or Banjara in different states. BanjaraMatch is a free matrimony platform for the Lambadi/Banjara community, for families in Telangana, Andhra Pradesh, Karnataka, Maharashtra, and all of India."
             }
           },
           {
@@ -662,14 +662,6 @@ const PAGES = {
           },
           {
             "@type": "Question",
-            name: "Which states have the most Lambadi profiles on BanjaraMatch?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: "BanjaraMatch has active Lambadi/Banjara profiles across Telangana, Andhra Pradesh, Karnataka, Maharashtra, Rajasthan, Madhya Pradesh, Gujarat, Delhi, and other states. Telangana and Andhra Pradesh have the largest concentration of Lambadi/Lambada community profiles."
-            }
-          },
-          {
-            "@type": "Question",
             name: "How does Lambadi gotra work in marriage matching?",
             acceptedAnswer: {
               "@type": "Answer",
@@ -682,7 +674,7 @@ const PAGES = {
   },
   gormati: {
     title: "Gormati Matrimony | Find Gormati Brides & Grooms — BanjaraMatch",
-    description: "India's first free Gormati matrimony platform. Find verified Gormati brides and grooms from Maharashtra, Karnataka, and across India — 100% free.",
+    description: "Free Gormati matrimony on BanjaraMatch. Find Gormati brides and grooms from Maharashtra, Karnataka and across India.",
     keywords: [
       "Gormati matrimony",
       "Gormati brides",
@@ -705,7 +697,7 @@ const PAGES = {
             name: "What is Gormati matrimony?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Gormati matrimony refers to the matchmaking and marriage process within the Gormati community — the name used for the Banjara/Lambani community primarily in Maharashtra and Karnataka. Gormati people are part of the larger Banjara tribal community spread across India. BanjaraMatch is India's first dedicated free matrimony platform for the Gormati/Banjara/Lambani community."
+              text: "Gormati matrimony refers to the matchmaking and marriage process within the Gormati community — the name used for the Banjara/Lambani community primarily in Maharashtra and Karnataka. Gormati people are part of the larger Banjara tribal community spread across India. BanjaraMatch is a free matrimony platform for the Gormati/Banjara/Lambani community."
             }
           },
           {

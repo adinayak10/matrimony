@@ -35,12 +35,12 @@
                     <div class="row" style="justify-content: center;">
                         <div class="hom-ban" style="display: flex; flex-direction: column; align-items: center;">
                             <div class="ban-tit">
-                                <span><i class="no1">#1</i> <%= cityName %> Banjara Matrimony</span>
+                                <span><%= cityName %> Banjara Matrimony</span>
                                 <h1>
                                     <% if (heroTitle) { %>
                                         <%= heroTitle %>
                                     <% } else { %>
-                                        India's First <strong>Free</strong> <b>Banjara Matrimony</b> in <%= cityName %>
+                                        <strong>Free</strong> <b>Banjara Matrimony</b> in <%= cityName %>
                                     <% } %>
                                 </h1>
                                 <p>
@@ -153,7 +153,7 @@
     </section>
     <!-- END -->
 
-    <% if (page.stats && page.stats.totalMembers >= 25) { %>
+    <% if (page.stats && page.stats.totalMembers >= 500) { %>
     <!-- COUNTS START -->
     <section style="position: relative; z-index: 3;">
         <div class="ab-cont">
@@ -175,7 +175,7 @@
                                 <i class="fa fa-male" aria-hidden="true"></i>
                                 <div>
                                     <h4><%= page.stats.activeGrooms %></h4>
-                                    <span>Verified Grooms</span>
+                                    <span>Grooms</span>
                                 </div>
                             </div>
                         </li>
@@ -186,7 +186,7 @@
                                 <i class="fa fa-female" aria-hidden="true"></i>
                                 <div>
                                     <h4><%= page.stats.activeBrides %></h4>
-                                    <span>Verified Brides</span>
+                                    <span>Brides</span>
                                 </div>
                             </div>
                         </li>
@@ -285,15 +285,15 @@
                         <li>
                             <div class="animate animate__animated animate__slower" data-ani="animate__flipInX" data-dely="0.1">
                                 <img src="/images/icon/prize.png" alt="100% Free Service" loading="lazy" width="128" height="128" decoding="async">
-                                <h4>100% Free & Verified Profiles</h4>
+                                <h4>100% Free, With ID-Checked Badges</h4>
                                 <p>No hidden costs, completely free forever.</p>
                             </div>
                         </li>
                         <li>
                             <div class="animate animate__animated animate__slower" data-ani="animate__flipInX" data-dely="0.3">
                                 <img src="/images/icon/trust.png" alt="Trusted Platform" loading="lazy" width="128" height="128" decoding="async">
-                                <h4>Trusted by <%= cityName %> Community</h4>
-                                <p>The pioneering platform exclusively for the Banjara community, trusted by hundreds in <%= cityName %> for secure matchmaking.</p>
+                                <h4>For Banjara Families in <%= cityName %></h4>
+                                <p>Gotra is part of every new profile, and your own gotra is left out of your matches.</p>
                             </div>
                         </li>
                     </ul>
@@ -352,8 +352,8 @@
                                     <% } else if (page.aboutSection && page.aboutSection.content) { %>
                                         <%- /* raw-ok: admin CMS HTML, sanitised on write (Track A sanitize-html) */ page.aboutSection.content %>
                                     <% } else { %>
-                                        <p>BanjaraMatch is proud to serve the Banjara/Lambani/Gormati community in <%= cityName %>, <%= stateName %>. Our platform connects verified profiles seeking matrimonial alliances within our community.</p>
-                                        <p>Join hundreds of <%= cityName %>-based Banjara members who have found their life partners through our 100% free matrimonial service. We preserve traditions while embracing modern matchmaking.</p>
+                                        <p>BanjaraMatch is proud to serve the Banjara/Lambani/Gormati community in <%= cityName %>, <%= stateName %>. Families can register, search and talk to each other here for free.</p>
+                                        <p>Gotra is part of every new profile, and members of your own gotra are left out of your matches, so the custom of marrying outside the gotra is respected from the start.</p>
                                     <% } %>
                                 </div>
                                 <div style="margin-top: 25px;">
@@ -418,7 +418,7 @@
                             Find <%= cityName %> Matches on Mobile
                         </h2>
                         <p style="font-size: 18px; margin-bottom: 30px; color: rgba(255,255,255,0.9); line-height: 1.8;">
-                            Connect with verified Banjara profiles in <%= cityName %> on-the-go! Download our AI-powered mobile app for smart matchmaking and instant notifications.
+                            Look for Banjara matches in <%= cityName %> from your phone. The free Android app has search, chat and notifications.
                         </p>
                         
                         <div style="margin-bottom: 25px;">
@@ -516,7 +516,7 @@
                                     The <strong>Banjara community</strong> in <%= cityName %>, also known as <strong>Lambani</strong> or <strong>Gormati</strong>, has a rich cultural heritage. Known for colorful traditional attire, unique embroidery work, and strong community bonds, Banjaras have preserved their distinct identity across generations.
                                 </p>
                                 <p style="font-size: 16px; line-height: 1.7; color: #555; max-width: 900px; margin: 0 auto;">
-                                    BanjaraMatch honors these values by providing a platform where traditional matchmaking meets modern convenience - completely free for the <%= cityName %> Banjara community. Join verified profiles from <%= cityName %> today!
+                                    BanjaraMatch honors these values by providing a platform where traditional matchmaking meets modern convenience - completely free for the <%= cityName %> Banjara community. Registration is free.
                                 </p>
                             </div>
                         </div>
@@ -901,7 +901,7 @@
                     <div class="fot-ban-inn">
                         <div class="lhs">
                             <h2><%= page.ctaSection.title || `Find your perfect Match in ${cityName}` %></h2>
-                            <p><%= page.ctaSection.subtitle || `Join hundreds of verified Banjara profiles in ${cityName} and start your matrimony journey today!` %></p>
+                            <p><%= page.ctaSection.subtitle || `Register free and start your search for a Banjara match in ${cityName} today.` %></p>
                             <a href="/register" class="cta-3"><%= page.ctaSection.primaryButtonText || 'Register Now' %></a>
                             <a href="/all-profiles?city=<%= cityName %>" class="cta-4"><%= page.ctaSection.secondaryButtonText || 'Browse Profiles' %></a>
                         </div>

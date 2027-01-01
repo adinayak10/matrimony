@@ -42,9 +42,9 @@ const analytics = {
   requireConsent: /^(1|true|yes)$/i.test(process.env.REQUIRE_COOKIE_CONSENT || ''),
 };
 
-// Social profiles the owner has confirmed exist. Empty until confirmed: the
-// old markup listed facebook/instagram/linkedin URLs that may not exist.
-const sameAs = (process.env.SITE_SAME_AS || '')
+// Social profiles the owner confirmed are real (2027-01-01). SITE_SAME_AS
+// overrides the list; never add a profile that has not been confirmed.
+const sameAs = (process.env.SITE_SAME_AS || 'https://www.facebook.com/banjaramatch,https://www.instagram.com/banjaramatch')
   .split(',')
   .map((s) => s.trim())
   .filter((s) => /^https:\/\//.test(s));

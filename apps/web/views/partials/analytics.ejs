@@ -29,7 +29,7 @@
   gtag('config', <%- safeJson(_an.adsId) %>, { 'allow_enhanced_conversions': true });
   <% } %>
   <% if (typeof user !== 'undefined' && user) { %>
-  gtag('set', 'user_properties', { 'user_type': 'logged_in', 'user_id': <%- safeJson(String(user._id || '')) %> });
+  gtag('set', 'user_properties', { 'user_type': 'logged_in' });
   <% } else { %>
   gtag('set', 'user_properties', { 'user_type': 'guest' });
   <% } %>
